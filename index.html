@@ -53,6 +53,21 @@ h2{font-size:19px;margin:22px 0 8px}
 .conf{position:fixed;top:-12px;width:10px;height:14px;z-index:30;pointer-events:none;animation:fall 1.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 #install{display:none;background:var(--ink);color:var(--sun);width:100%;margin-top:10px}
+.rooms{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.rooms button{flex:none;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:0 14px;min-height:40px;font-size:14px}
+.rooms button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#ask{display:none;background:var(--card);border:3px solid var(--blue);border-radius:18px;padding:12px;margin-bottom:12px}
+#ask.on{display:block}
+#ask .top{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center}
+#ask canvas{width:88px;height:88px;border-radius:12px;background:#000}
+#ask h3{margin:0;font-size:18px}
+#ask input,#ask select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;margin-top:8px;min-height:44px}
+#ask label{font-weight:800;font-size:14px;display:block;margin-top:8px}
+.guess{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.guess button{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:0 12px;min-height:38px;font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.three button{font-size:14px;padding:0 6px}
+.three .w{background:var(--coral);color:#fff}.three .b{background:var(--card);border:2px solid var(--line)}.three .x{background:transparent;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.conf{display:none}.pts.pop{animation:none}}
 </style>
 </head>
@@ -71,6 +86,17 @@ h2{font-size:19px;margin:22px 0 8px}
 </div>
 
 <main>
+  <div id="ask" role="dialog" aria-labelledby="askT">
+    <div class="top"><canvas id="askC" width="160" height="160"></canvas><div><h3 id="askT">Was ist das?</h3><small id="askSub">Bring es mir bei, dann erkenne ich es nächstes Mal.</small></div></div>
+    <div class="guess" id="askGuess"></div>
+    <label for="askName">Name</label>
+    <input id="askName" list="names" autocomplete="off" placeholder="z. B. Vorratsdose, Papiertuch">
+    <datalist id="names"></datalist>
+    <label for="askHome">Wo gehört es hin?</label>
+    <select id="askHome"></select>
+    <div class="three"><button class="w" id="askWeg">Gehört weg</button><button class="b" id="askStay">Bleibt hier</button><button class="x" id="askSkip">Weiß nicht</button></div>
+  </div>
+  <div class="rooms" id="rooms" role="group" aria-label="Ich bin gerade in"></div>
   <button id="install">App auf dem Startbildschirm installieren</button>
   <div class="tabs" role="group" aria-label="Modus">
     <button id="tTidy" aria-pressed="true">Aufräumen</button>
@@ -81,7 +107,7 @@ h2{font-size:19px;margin:22px 0 8px}
   <section class="panel on" id="pTidy">
     <button class="big" id="bSession">Hier aufräumen: Start</button>
     <div class="info" id="tidyInfo" hidden></div>
-    <p class="hint">Halt das Handy auf eine Stelle, zum Beispiel den Schreibtisch, und tipp auf Start. Dann räum auf. Jedes Teil, das verschwindet, gibt automatisch einen Punkt. Tipp auf einen Rahmen, um ihn als „weg“ oder „bleibt“ zu markieren.</p>
+    <p class="hint">Halt das Handy auf eine Stelle, zum Beispiel den Schreibtisch, und tipp auf Start. Dann räum auf. Jedes Teil, das verschwindet, gibt automatisch einen Punkt. Tipp auf einen Rahmen, um ihn zu korrigieren, oder irgendwo ins Bild, um mir etwas Neues beizubringen, zum Beispiel Papiertücher.</p>
   </section>
 
   <section class="panel" id="pClean">
@@ -111,6 +137,6 @@ h2{font-size:19px;margin:22px 0 8px}
 <div class="toast" id="toast"></div>
 <script src="lib/tf.min.js"></script>
 <script src="lib/coco-ssd.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
