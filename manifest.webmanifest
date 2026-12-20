@@ -1,5 +1,7 @@
 {
+  "id": "./",
   "name": "Aufräum-Punkte",
+  "categories": ["lifestyle", "productivity"],
   "short_name": "Aufräumen",
   "description": "Bonuspunkte fürs Aufräumen mit Live-Kamera",
   "start_url": "./",
